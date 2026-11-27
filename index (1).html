@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<!--
+  ============================================================================
+  PORTFOLIO SEO — Frank Bonalde
+  ----------------------------------------------------------------------------
+  OBJETIVO: posicionar esta pagina en Google por tu nombre, para que aparezca
+  por encima de resultados viejos. Google premia una pagina propia con el
+  nombre en <title>, en la URL (dominio) y en datos estructurados Person que
+  enlazan a perfiles verificados (LinkedIn, GitHub).
+
+  Version lista para GitHub Pages. Dominio actual: https://technobonal.github.io
+  Cuando compres el .com, reemplaza con "Reemplazar todo":
+    https://technobonal.github.io   ->   https://TU-DOMINIO.com
+  ============================================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- TITULO: el factor SEO mas fuerte. Tu nombre primero, luego el rol. -->
+  <title>Frank Bonalde — AI Engineer | Agentic Systems &amp; RAG</title>
+
+  <!-- DESCRIPCION: es el texto que Google muestra bajo el titulo en los resultados. -->
+  <meta name="description" content="Frank Bonalde — AI Engineer based in São Paulo, Brazil. Specialist in agentic systems, RAG, and multi-agent architectures with LangChain, LangGraph and Python on Oracle Cloud Infrastructure." />
+
+  <!-- CANONICA: le dice a Google cual es la URL oficial de esta pagina. -->
+  <link rel="canonical" href="https://technobonal.github.io/" />
+
+  <!-- OPEN GRAPH: controla como se ve el enlace al compartirlo (LinkedIn, WhatsApp). -->
+  <meta property="og:type" content="profile" />
+  <meta property="og:title" content="Frank Bonalde — AI Engineer | Agentic Systems & RAG" />
+  <meta property="og:description" content="AI Engineer specialized in agentic systems and RAG. São Paulo, Brazil." />
+  <meta property="og:url" content="https://technobonal.github.io/" />
+
+  <!--
+    DATOS ESTRUCTURADOS schema.org/Person — EL NUCLEO DE LA ESTRATEGIA.
+    - "name" es tu nombre profesional (el que quieres que domine).
+    - "alternateName" incluye tu nombre legal completo, para hacer match con
+      registros oficiales y competir por ESE termino tambien.
+    - "sameAs" conecta esta pagina con tus perfiles verificados: Google entiende
+      que todo es la misma persona y agrupa tu identidad alrededor de tu sitio.
+  -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Frank Bonalde",
+    "alternateName": "Franklin Alejandro Bonalde",
+    "url": "https://technobonal.github.io/",
+    "jobTitle": "AI Engineer",
+    "description": "AI Engineer specialized in agentic systems, RAG and multi-agent architectures.",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "São Paulo",
+      "addressCountry": "BR"
+    },
+    "knowsAbout": [
+      "Artificial Intelligence",
+      "Agentic Systems",
+      "Retrieval-Augmented Generation (RAG)",
+      "LangChain",
+      "LangGraph",
+      "Python",
+      "Oracle Cloud Infrastructure",
+      "Multi-agent systems"
+    ],
+    "sameAs": [
+      "https://www.linkedin.com/in/franklinalejandrobonaldeai/",
+      "https://github.com/technobonal"
+    ]
+  }
+  </script>
+
+  <style>
+    /* ---- TEMA Y VARIABLES ---- */
+    :root {
+      --bg: #0d1117;            /* fondo general oscuro */
+      --surface: #161b22;       /* tarjetas */
+      --border: #232b36;
+      --text: #e6edf3;          /* texto principal */
+      --muted: #9aa7b4;         /* texto secundario */
+      --accent: #58a6ff;        /* azul de enlaces/acento */
+      --accent-2: #7ee787;      /* verde de apoyo */
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap { max-width: 820px; margin: 0 auto; padding: 0 20px; }
+
+    /* ---- HERO ---- */
+    header { padding: 80px 0 48px; }
+    h1 {
+      font-size: clamp(2.2rem, 6vw, 3.4rem);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+    .role { color: var(--accent); font-weight: 600; }
+    .tagline { color: var(--muted); font-size: 1.15rem; max-width: 60ch; margin-bottom: 28px; }
+
+    /* ---- BOTONES / ENLACES ---- */
+    .links { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 18px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--text); text-decoration: none; font-weight: 500;
+      transition: border-color .2s ease, transform .1s ease;
+    }
+    .btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .btn.primary { background: var(--accent); color: #06101f; border-color: var(--accent); }
+
+    /* ---- SECCIONES ---- */
+    section { padding: 36px 0; border-top: 1px solid var(--border); }
+    h2 { font-size: 1.5rem; margin-bottom: 18px; letter-spacing: -0.01em; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 20px;
+    }
+    .card h3 { font-size: 1.1rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+
+    .skills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 999px; padding: 6px 14px; font-size: 0.9rem; color: var(--muted);
+    }
+
+    footer { padding: 40px 0 60px; color: var(--muted); font-size: 0.9rem; }
+
+    a.inline { color: var(--accent); text-decoration: none; }
+    a.inline:hover { text-decoration: underline; }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+
+    <!-- ================= HERO ================= -->
+    <header>
+      <!-- H1 con el nombre: refuerza la señal del <title> para el buscador. -->
+      <h1>Frank Bonalde<br /><span class="role">AI Engineer</span></h1>
+      <p class="tagline">
+        I build agentic systems and RAG applications — multi-agent architectures
+        with LangChain, LangGraph and Python, deployed on Oracle Cloud Infrastructure.
+        Based in São Paulo, Brazil.
+      </p>
+      <div class="links">
+        <!-- Estos enlaces son los que agrupan tu identidad. Manten las URLs exactas. -->
+        <a class="btn primary" href="https://www.linkedin.com/in/franklinalejandrobonaldeai/" target="_blank" rel="me noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/technobonal" target="_blank" rel="me noopener">GitHub</a>
+      </div>
+    </header>
+
+    <!-- ================= SOBRE MI ================= -->
+    <section>
+      <h2>About</h2>
+      <p style="color: var(--muted); max-width: 65ch;">
+        AI Engineer focused on turning language models into reliable, production-ready
+        systems. My work centers on agentic orchestration, retrieval-augmented generation,
+        and the engineering around them: evaluation, guardrails, and cloud deployment.
+        I have experience shipping Python and Node.js applications to OCI with Nginx and HTTPS.
+      </p>
+    </section>
+
+    <!-- ================= PROYECTOS ================= -->
+    <!--
+      Reemplaza estos 3 ejemplos por los proyectos que SI quieres publicos.
+      Cada proyecto con tu nombre + un enlace a GitHub suma a tu presencia.
+    -->
+    <section>
+      <h2>Selected work</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Multi-agent RAG research system</h3>
+          <p>Supervisor + specialist agents in LangGraph connected to external knowledge via an MCP server, with Chroma and embeddings.</p>
+        </div>
+        <div class="card">
+          <h3>Root Cause Analysis Agent</h3>
+          <p>RAG assistant that returns structured root cause, fix and confidence, with source-anchored evidence. Streamlit + Groq + Pinecone.</p>
+        </div>
+        <div class="card">
+          <h3>Educational content multi-agent</h3>
+          <p>Pipeline that turns technical docs into pedagogical formats (flashcards, quizzes, tutorials) with a fidelity reviewer.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SKILLS ================= -->
+    <section>
+      <h2>Core skills</h2>
+      <div class="skills">
+        <span class="chip">Agentic systems</span>
+        <span class="chip">RAG</span>
+        <span class="chip">LangChain</span>
+        <span class="chip">LangGraph</span>
+        <span class="chip">Python</span>
+        <span class="chip">Node.js</span>
+        <span class="chip">Oracle Cloud (OCI)</span>
+        <span class="chip">Nginx / HTTPS</span>
+        <span class="chip">Vector databases</span>
+        <span class="chip">Prompt &amp; context engineering</span>
+      </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer>
+      <p>© <span id="year"></span> Frank Bonalde · São Paulo, Brazil ·
+         <a class="inline" href="https://www.linkedin.com/in/franklinalejandrobonaldeai/" rel="me">LinkedIn</a> ·
+         <a class="inline" href="https://github.com/technobonal" rel="me">GitHub</a>
+      </p>
+    </footer>
+
+  </div>
+
+  <script>
+    // Rellena el año actual en el footer de forma automatica (se actualiza solo cada año).
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

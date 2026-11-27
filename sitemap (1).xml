@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  SITEMAP — lista de URLs de tu sitio para que Google las encuentre rapido.
+  Dominio actual: GitHub Pages. Cuando pases al .com, cambia el <loc>.
+  Actualiza <lastmod> con la fecha (AAAA-MM-DD) cada vez que cambies la pagina.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://technobonal.github.io/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>
