@@ -69,7 +69,9 @@
     ],
     "sameAs": [
       "https://www.linkedin.com/in/franklinalejandrobonaldeai/",
-      "https://github.com/technobonal"
+      "https://github.com/technobonal",
+      "https://huggingface.co/technobonal",
+      "https://dev.to/technobonal"
     ]
   }
   </script>
@@ -132,6 +134,8 @@
     }
     .card h3 { font-size: 1.1rem; margin-bottom: 8px; }
     .card p { color: var(--muted); font-size: 0.95rem; }
+    /* Fila de enlaces al pie de cada tarjeta de proyecto (demo, artículo, código) */
+    .card-links { margin-top: 12px; font-size: 0.9rem; }
 
     .skills { display: flex; flex-wrap: wrap; gap: 8px; }
     .chip {
@@ -187,10 +191,20 @@
         <div class="card">
           <h3>Multi-agent RAG research system</h3>
           <p>Supervisor + specialist agents in LangGraph connected to external knowledge via an MCP server, with Chroma and embeddings.</p>
+          <p class="card-links">
+            <a class="inline" href="https://dev.to/technobonal/building-a-multi-agent-research-system-with-langgraph-and-mcp-and-the-bug-that-turned-mercury-2m65" target="_blank" rel="noopener">Article</a> ·
+            <a class="inline" href="https://github.com/technobonal/MCPMultiAgentsResearch" target="_blank" rel="noopener">Code</a>
+          </p>
         </div>
         <div class="card">
           <h3>Root Cause Analysis Agent</h3>
           <p>RAG assistant that returns structured root cause, fix and confidence, with source-anchored evidence. Streamlit + Groq + Pinecone.</p>
+          <p class="card-links">
+            <a class="inline" href="https://huggingface.co/spaces/technobonal/logiscore-root-cause-agent" target="_blank" rel="noopener">Hugging Face</a> ·
+            <a class="inline" href="https://agentrootcausebyfranklinbonalde-5zkiunymzjan4qxk5nmwsc.streamlit.app/" target="_blank" rel="noopener">Live demo</a> ·
+            <a class="inline" href="https://dev.to/technobonal/building-a-root-cause-analysis-agent-with-rag-and-the-first-thing-that-broke-2k2" target="_blank" rel="noopener">Article</a> ·
+            <a class="inline" href="https://github.com/technobonal/AgentRootCauseByRAG" target="_blank" rel="noopener">Code</a>
+          </p>
         </div>
         <div class="card">
           <h3>Educational content multi-agent</h3>
@@ -220,7 +234,9 @@
     <footer>
       <p>© <span id="year"></span> Frank Bonalde · São Paulo, Brazil ·
          <a class="inline" href="https://www.linkedin.com/in/franklinalejandrobonaldeai/" rel="me">LinkedIn</a> ·
-         <a class="inline" href="https://github.com/technobonal" rel="me">GitHub</a>
+         <a class="inline" href="https://github.com/technobonal" rel="me">GitHub</a> ·
+         <a class="inline" href="https://huggingface.co/technobonal" rel="me">Hugging Face</a> ·
+         <a class="inline" href="https://dev.to/technobonal" rel="me">dev.to</a>
       </p>
     </footer>
 
