@@ -113,7 +113,7 @@
     @keyframes mancha3 { to { transform: translate(12vmax, -20vmax) scale(1.1); } }
 
     /* ---- HERO ---- */
-    header { padding: 80px 0 48px; }
+    header { padding: clamp(80px, 10vw, 160px) 0 clamp(40px, 4vw, 70px); }
     h1 {
       font-size: clamp(2.2rem, 6.4vw, 6.6rem);
       line-height: 1.05;
@@ -136,7 +136,7 @@
     .btn.primary { background: var(--accent); color: #04170d; border-color: var(--accent); }
 
     /* ---- SECCIONES ---- */
-    section { padding: 36px 0; border-top: 1px solid var(--border); }
+    section { padding: clamp(72px, 9vw, 150px) 0; }
     h2 { font-size: clamp(1.6rem, 2.6vw, 2.5rem); line-height: 1.15; margin-bottom: 18px; letter-spacing: -0.02em; }
 
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
@@ -149,44 +149,39 @@
     /* Fila de enlaces al pie de cada tarjeta de proyecto (demo, artículo, código) */
     .card-links { margin-top: 12px; font-size: 0.9rem; }
 
-    .skills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .skills { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
     .chip {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: 999px; padding: 6px 14px; font-size: 0.9rem; color: var(--muted);
     }
 
-    /* ---- PROYECTOS DE IA: mosaico de 3 columnas, el primero ocupa 2x2 ---- */
-    .mosaic {
-      list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
-      margin-top: 28px;
+    /* ---- PROYECTOS DE IA: patron zigzag, un proyecto por fila y mucho aire ---- */
+    .rows { list-style: none; display: grid; gap: clamp(88px, 11vw, 180px); margin-top: clamp(56px, 6vw, 96px); }
+    .rows li { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(36px, 6vw, 104px); align-items: center; }
+    .rows li:nth-child(even) .shot { order: 2; }
+    .shot {
+      display: block; min-width: 0; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 20px;
+      border: 1px solid var(--border); box-shadow: 0 30px 80px -30px #1fae5c59; transition: border-color .25s ease;
     }
-    .mosaic li {
-      display: flex; flex-direction: column; min-width: 0; overflow: hidden;
-      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-      transition: border-color .25s ease;
-    }
-    .mosaic li:first-child { grid-column: span 2; grid-row: span 2; }
-    .mosaic li:hover { border-color: var(--accent); }
-    .shot { display: block; flex: 1 1 auto; min-height: 0; aspect-ratio: 4 / 3; overflow: hidden; border-bottom: 1px solid var(--border); }
-    .mosaic li:first-child .shot { aspect-ratio: auto; flex-basis: 0; }
-    .shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .5s ease; }
-    .mosaic li:hover .shot img { transform: scale(1.04); }
-    .mosaic li:first-child .shot img { object-position: left top; }
-    .info { padding: 16px 18px 18px; }
-    .info h3 { font-size: 1.05rem; line-height: 1.3; margin-bottom: 6px; }
-    .info p { color: var(--muted); font-size: .93rem; }
-    .mosaic li:first-child h3 { font-size: 1.3rem; }
-    .mosaic li:first-child .info p { font-size: 1rem; }
-    @media (max-width: 860px) { .mosaic { grid-template-columns: repeat(2, 1fr); } .mosaic li:first-child { grid-row: auto; } .mosaic li:first-child .shot { aspect-ratio: 4 / 3; flex-basis: auto; } .mosaic li:last-child { grid-column: span 2; } }
-    @media (max-width: 600px) { .mosaic { grid-template-columns: 1fr; } .mosaic li:first-child, .mosaic li:last-child { grid-column: auto; } }
+    .shot:hover { border-color: var(--accent); }
+    .shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .info { min-width: 0; }
+    .info h3 { font-size: clamp(1.5rem, 2.3vw, 2.2rem); line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 16px; overflow-wrap: anywhere; }
+    .info p { color: var(--muted); font-size: clamp(1.05rem, 1.25vw, 1.2rem); line-height: 1.7; max-width: 46ch; }
+    /* Enlaces como pastillas, con espacio para tocar en el celular */
+    .info .card-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; max-width: none; }
+    .info .card-links a { padding: 8px 18px; border: 1px solid var(--border); border-radius: 999px; font-size: .95rem; line-height: 1.5; color: var(--text); text-decoration: none; transition: border-color .2s ease; }
+    .info .card-links a:first-child { border-color: var(--accent); color: var(--accent); }
+    .info .card-links a:hover { border-color: var(--accent); }
+    @media (max-width: 860px) { .rows li { grid-template-columns: 1fr; gap: 26px; } .rows li:nth-child(even) .shot { order: 0; } }
 
     /* ---- LEAN MANUFACTURING: collage de casos, de rojo (antes) a verde (despues) ---- */
     .intro { color: var(--muted); max-width: 112ch; font-size: clamp(1rem, 1.3vw, 1.25rem); }
-    .lean-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+    .lean-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: clamp(32px, 4vw, 56px); }
     button.btn { font: inherit; font-weight: 500; cursor: pointer; }
     .collage {
-      list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
-      margin-top: 28px;
+      list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(20px, 2.2vw, 36px);
+      margin-top: clamp(44px, 5vw, 80px);
     }
     .collage li:first-child { grid-column: span 2; grid-row: span 2; }
     .collage a {
@@ -208,13 +203,13 @@
     .collage.paused a { animation: none; border-color: #2fd47a; }
     .collage.paused .after { animation: none; opacity: 1; }
     @media (max-width: 760px) {
-      .collage { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .collage { grid-template-columns: repeat(2, 1fr); gap: 16px; }
       .collage a { aspect-ratio: .95; } .collage span { font-size: .8rem; padding: 7px 9px; min-height: 48px; }
     }
     /* Sin movimiento para quien lo pide en su sistema */
     @media (prefers-reduced-motion: reduce) {
       .aura i, .collage a, .collage .after { animation: none; }
-      .shot img { transition: none; }
+      .shot { transition: none; }
       .collage a { border-color: #2fd47a; } .collage .after { opacity: 1; }
       #lean-pause { display: none; }
     }
@@ -262,15 +257,15 @@
     <section id="projects">
       <h2>AI engineering projects</h2>
       <p class="intro">Six applications I built, from RAG assistants to multi-agent systems. These are real screens of each one.</p>
-      <ul class="mosaic">
+      <ul class="rows">
         <li>
           <a class="shot" href="https://www.linkedin.com/feed/update/urn:li:activity:7535160503002783744/" target="_blank" rel="noopener"><img src="img/ai/fidalia.webp" alt="Fidalia screen with the review panel, a vertical video slide and the creative team panel" loading="lazy" /></a>
           <div class="info">
             <h3>MultiagentContentCreation (Fidalia)</h3>
             <p>Four AI agents turn PDFs, URLs and technical documents into Instagram carousels. A reviewer checks every claim against the source, and a person gives the final approval. In progress.</p>
             <p class="card-links">
-              <a class="inline" href="https://www.linkedin.com/feed/update/urn:li:activity:7535160503002783744/" target="_blank" rel="noopener">Demo post</a> ·
-              <a class="inline" href="https://github.com/technobonal/MultiagentContentCreation" target="_blank" rel="noopener">Code</a>
+              <a href="https://www.linkedin.com/feed/update/urn:li:activity:7535160503002783744/" target="_blank" rel="noopener">Demo post</a>
+              <a href="https://github.com/technobonal/MultiagentContentCreation" target="_blank" rel="noopener">Code</a>
             </p>
           </div>
         </li>
@@ -280,11 +275,11 @@
             <h3>LogisCore Root Cause Agent</h3>
             <p>Ask about an incident in plain language and get the root cause, the fix, a confidence level and the sources. RAG with Groq and Pinecone.</p>
             <p class="card-links">
-              <a class="inline" href="https://agentrootcausebyfranklinbonalde-5zkiunymzjan4qxk5nmwsc.streamlit.app/" target="_blank" rel="noopener">Live demo</a> ·
-              <a class="inline" href="https://www.youtube.com/watch?v=-1gnQFSfT1w" target="_blank" rel="noopener">Video</a> ·
-              <a class="inline" href="https://dev.to/technobonal/building-a-root-cause-analysis-agent-with-rag-and-the-first-thing-that-broke-2k2" target="_blank" rel="noopener">Article</a> ·
-              <a class="inline" href="https://huggingface.co/spaces/technobonal/logiscore-root-cause-agent" target="_blank" rel="noopener">Hugging Face</a> ·
-              <a class="inline" href="https://github.com/technobonal/AgentRootCauseByRAG" target="_blank" rel="noopener">Code</a>
+              <a href="https://agentrootcausebyfranklinbonalde-5zkiunymzjan4qxk5nmwsc.streamlit.app/" target="_blank" rel="noopener">Live demo</a>
+              <a href="https://www.youtube.com/watch?v=-1gnQFSfT1w" target="_blank" rel="noopener">Video</a>
+              <a href="https://dev.to/technobonal/building-a-root-cause-analysis-agent-with-rag-and-the-first-thing-that-broke-2k2" target="_blank" rel="noopener">Article</a>
+              <a href="https://huggingface.co/spaces/technobonal/logiscore-root-cause-agent" target="_blank" rel="noopener">Hugging Face</a>
+              <a href="https://github.com/technobonal/AgentRootCauseByRAG" target="_blank" rel="noopener">Code</a>
             </p>
           </div>
         </li>
@@ -294,8 +289,8 @@
             <h3>MCPMultiAgentsResearch</h3>
             <p>Three agents research a topic in parallel through an MCP server, coordinated by a supervisor in LangGraph, with their activity shown live.</p>
             <p class="card-links">
-              <a class="inline" href="https://dev.to/technobonal/building-a-multi-agent-research-system-with-langgraph-and-mcp-and-the-bug-that-turned-mercury-2m65" target="_blank" rel="noopener">Article</a> ·
-              <a class="inline" href="https://github.com/technobonal/MCPMultiAgentsResearch" target="_blank" rel="noopener">Code</a>
+              <a href="https://dev.to/technobonal/building-a-multi-agent-research-system-with-langgraph-and-mcp-and-the-bug-that-turned-mercury-2m65" target="_blank" rel="noopener">Article</a>
+              <a href="https://github.com/technobonal/MCPMultiAgentsResearch" target="_blank" rel="noopener">Code</a>
             </p>
           </div>
         </li>
@@ -305,9 +300,9 @@
             <h3>NuevaMente</h3>
             <p>Turns technical documents into flashcards, quizzes, tutorials and executive summaries. Every item is anchored to the original text.</p>
             <p class="card-links">
-              <a class="inline" href="https://nuevamente-app.streamlit.app/" target="_blank" rel="noopener">Live demo</a> ·
-              <a class="inline" href="https://www.youtube.com/watch?v=GJZjhRjeljk" target="_blank" rel="noopener">Video</a> ·
-              <a class="inline" href="https://github.com/technobonal/New-MindFMAgent" target="_blank" rel="noopener">Code</a>
+              <a href="https://nuevamente-app.streamlit.app/" target="_blank" rel="noopener">Live demo</a>
+              <a href="https://www.youtube.com/watch?v=GJZjhRjeljk" target="_blank" rel="noopener">Video</a>
+              <a href="https://github.com/technobonal/New-MindFMAgent" target="_blank" rel="noopener">Code</a>
             </p>
           </div>
         </li>
@@ -317,7 +312,7 @@
             <h3>DataQualityAgent</h3>
             <p>Finds data problems with pandas and fixes them from plain-language requests, with a full history of every change. In progress.</p>
             <p class="card-links">
-              <a class="inline" href="https://github.com/technobonal/DataQualityAgent" target="_blank" rel="noopener">Code</a>
+              <a href="https://github.com/technobonal/DataQualityAgent" target="_blank" rel="noopener">Code</a>
             </p>
           </div>
         </li>
@@ -327,9 +322,9 @@
             <h3>AI Data Analysis Assistant</h3>
             <p>Upload a CSV to get automatic reports, ask questions and create charts in plain language. Built with LangChain.</p>
             <p class="card-links">
-              <a class="inline" href="https://frankagentdataia.streamlit.app/" target="_blank" rel="noopener">Live demo</a> ·
-              <a class="inline" href="https://www.youtube.com/watch?v=vuNtr5jY3SY" target="_blank" rel="noopener">Video</a> ·
-              <a class="inline" href="https://github.com/technobonal/Agente_AnalisisdeDatosLangchain" target="_blank" rel="noopener">Code</a>
+              <a href="https://frankagentdataia.streamlit.app/" target="_blank" rel="noopener">Live demo</a>
+              <a href="https://www.youtube.com/watch?v=vuNtr5jY3SY" target="_blank" rel="noopener">Video</a>
+              <a href="https://github.com/technobonal/Agente_AnalisisdeDatosLangchain" target="_blank" rel="noopener">Code</a>
             </p>
           </div>
         </li>
