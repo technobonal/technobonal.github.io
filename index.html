@@ -155,6 +155,31 @@
       border-radius: 999px; padding: 6px 14px; font-size: 0.9rem; color: var(--muted);
     }
 
+    /* ---- PROYECTOS DE IA: mosaico de 3 columnas, el primero ocupa 2x2 ---- */
+    .mosaic {
+      list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+      width: min(1120px, 100vw - 40px); margin: 28px 0 0 50%; transform: translateX(-50%);
+    }
+    .mosaic li {
+      display: flex; flex-direction: column; min-width: 0; overflow: hidden;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      transition: border-color .25s ease;
+    }
+    .mosaic li:first-child { grid-column: span 2; grid-row: span 2; }
+    .mosaic li:hover { border-color: var(--accent); }
+    .shot { display: block; flex: 1 1 auto; min-height: 0; aspect-ratio: 4 / 3; overflow: hidden; border-bottom: 1px solid var(--border); }
+    .mosaic li:first-child .shot { aspect-ratio: auto; flex-basis: 0; }
+    .shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .5s ease; }
+    .mosaic li:hover .shot img { transform: scale(1.04); }
+    .mosaic li:first-child .shot img { object-position: left top; }
+    .info { padding: 16px 18px 18px; }
+    .info h3 { font-size: 1.05rem; line-height: 1.3; margin-bottom: 6px; }
+    .info p { color: var(--muted); font-size: .93rem; }
+    .mosaic li:first-child h3 { font-size: 1.3rem; }
+    .mosaic li:first-child .info p { font-size: 1rem; }
+    @media (max-width: 860px) { .mosaic { grid-template-columns: repeat(2, 1fr); } .mosaic li:first-child { grid-row: auto; } .mosaic li:first-child .shot { aspect-ratio: 4 / 3; flex-basis: auto; } .mosaic li:last-child { grid-column: span 2; } }
+    @media (max-width: 600px) { .mosaic { grid-template-columns: 1fr; } .mosaic li:first-child, .mosaic li:last-child { grid-column: auto; } }
+
     /* ---- LEAN MANUFACTURING: collage de casos, de rojo (antes) a verde (despues) ---- */
     .lean-intro { color: var(--muted); max-width: 65ch; }
     .lean-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
@@ -189,6 +214,7 @@
     /* Sin movimiento para quien lo pide en su sistema */
     @media (prefers-reduced-motion: reduce) {
       .aura i, .collage a, .collage .after { animation: none; }
+      .shot img { transition: none; }
       .collage a { border-color: #2fd47a; } .collage .after { opacity: 1; }
       #lean-pause { display: none; }
     }
@@ -232,37 +258,82 @@
       </p>
     </section>
 
-    <!-- ================= PROYECTOS ================= -->
-    <!--
-      Reemplaza estos 3 ejemplos por los proyectos que SI quieres publicos.
-      Cada proyecto con tu nombre + un enlace a GitHub suma a tu presencia.
-    -->
-    <section>
-      <h2>Selected work</h2>
-      <div class="grid">
-        <div class="card">
-          <h3>Multi-agent RAG research system</h3>
-          <p>Supervisor + specialist agents in LangGraph connected to external knowledge via an MCP server, with Chroma and embeddings.</p>
-          <p class="card-links">
-            <a class="inline" href="https://dev.to/technobonal/building-a-multi-agent-research-system-with-langgraph-and-mcp-and-the-bug-that-turned-mercury-2m65" target="_blank" rel="noopener">Article</a> ·
-            <a class="inline" href="https://github.com/technobonal/MCPMultiAgentsResearch" target="_blank" rel="noopener">Code</a>
-          </p>
-        </div>
-        <div class="card">
-          <h3>Root Cause Analysis Agent</h3>
-          <p>RAG assistant that returns structured root cause, fix and confidence, with source-anchored evidence. Streamlit + Groq + Pinecone.</p>
-          <p class="card-links">
-            <a class="inline" href="https://huggingface.co/spaces/technobonal/logiscore-root-cause-agent" target="_blank" rel="noopener">Hugging Face</a> ·
-            <a class="inline" href="https://agentrootcausebyfranklinbonalde-5zkiunymzjan4qxk5nmwsc.streamlit.app/" target="_blank" rel="noopener">Live demo</a> ·
-            <a class="inline" href="https://dev.to/technobonal/building-a-root-cause-analysis-agent-with-rag-and-the-first-thing-that-broke-2k2" target="_blank" rel="noopener">Article</a> ·
-            <a class="inline" href="https://github.com/technobonal/AgentRootCauseByRAG" target="_blank" rel="noopener">Code</a>
-          </p>
-        </div>
-        <div class="card">
-          <h3>Educational content multi-agent</h3>
-          <p>Pipeline that turns technical docs into pedagogical formats (flashcards, quizzes, tutorials) with a fidelity reviewer.</p>
-        </div>
-      </div>
+    <!-- ================= PROYECTOS DE IA (collage con capturas reales) ================= -->
+    <section id="projects">
+      <h2>AI engineering projects</h2>
+      <p class="lean-intro">Six applications I built, from RAG assistants to multi-agent systems. These are real screens of each one.</p>
+      <ul class="mosaic">
+        <li>
+          <a class="shot" href="https://www.linkedin.com/feed/update/urn:li:activity:7535160503002783744/" target="_blank" rel="noopener"><img src="img/ai/fidalia.webp" alt="Fidalia screen with the review panel, a vertical video slide and the creative team panel" loading="lazy" /></a>
+          <div class="info">
+            <h3>MultiagentContentCreation (Fidalia)</h3>
+            <p>Four AI agents turn PDFs, URLs and technical documents into Instagram carousels. A reviewer checks every claim against the source, and a person gives the final approval. In progress.</p>
+            <p class="card-links">
+              <a class="inline" href="https://www.linkedin.com/feed/update/urn:li:activity:7535160503002783744/" target="_blank" rel="noopener">Demo post</a> ·
+              <a class="inline" href="https://github.com/technobonal/MultiagentContentCreation" target="_blank" rel="noopener">Code</a>
+            </p>
+          </div>
+        </li>
+        <li>
+          <a class="shot" href="https://agentrootcausebyfranklinbonalde-5zkiunymzjan4qxk5nmwsc.streamlit.app/" target="_blank" rel="noopener"><img src="img/ai/logiscore.webp" alt="LogisCore screen with the root cause of a double charge and its solution" loading="lazy" /></a>
+          <div class="info">
+            <h3>LogisCore Root Cause Agent</h3>
+            <p>Ask about an incident in plain language and get the root cause, the fix, a confidence level and the sources. RAG with Groq and Pinecone.</p>
+            <p class="card-links">
+              <a class="inline" href="https://agentrootcausebyfranklinbonalde-5zkiunymzjan4qxk5nmwsc.streamlit.app/" target="_blank" rel="noopener">Live demo</a> ·
+              <a class="inline" href="https://www.youtube.com/watch?v=-1gnQFSfT1w" target="_blank" rel="noopener">Video</a> ·
+              <a class="inline" href="https://dev.to/technobonal/building-a-root-cause-analysis-agent-with-rag-and-the-first-thing-that-broke-2k2" target="_blank" rel="noopener">Article</a> ·
+              <a class="inline" href="https://huggingface.co/spaces/technobonal/logiscore-root-cause-agent" target="_blank" rel="noopener">Hugging Face</a> ·
+              <a class="inline" href="https://github.com/technobonal/AgentRootCauseByRAG" target="_blank" rel="noopener">Code</a>
+            </p>
+          </div>
+        </li>
+        <li>
+          <a class="shot" href="https://dev.to/technobonal/building-a-multi-agent-research-system-with-langgraph-and-mcp-and-the-bug-that-turned-mercury-2m65" target="_blank" rel="noopener"><img src="img/ai/mcp.webp" alt="Research app showing an answer about Mercury and the live activity of three agents" loading="lazy" /></a>
+          <div class="info">
+            <h3>MCPMultiAgentsResearch</h3>
+            <p>Three agents research a topic in parallel through an MCP server, coordinated by a supervisor in LangGraph, with their activity shown live.</p>
+            <p class="card-links">
+              <a class="inline" href="https://dev.to/technobonal/building-a-multi-agent-research-system-with-langgraph-and-mcp-and-the-bug-that-turned-mercury-2m65" target="_blank" rel="noopener">Article</a> ·
+              <a class="inline" href="https://github.com/technobonal/MCPMultiAgentsResearch" target="_blank" rel="noopener">Code</a>
+            </p>
+          </div>
+        </li>
+        <li>
+          <a class="shot" href="https://nuevamente-app.streamlit.app/" target="_blank" rel="noopener"><img src="img/ai/nuevamente.webp" alt="NuevaMente home page: transform your documents into learning materials" loading="lazy" /></a>
+          <div class="info">
+            <h3>NuevaMente</h3>
+            <p>Turns technical documents into flashcards, quizzes, tutorials and executive summaries. Every item is anchored to the original text.</p>
+            <p class="card-links">
+              <a class="inline" href="https://nuevamente-app.streamlit.app/" target="_blank" rel="noopener">Live demo</a> ·
+              <a class="inline" href="https://www.youtube.com/watch?v=GJZjhRjeljk" target="_blank" rel="noopener">Video</a> ·
+              <a class="inline" href="https://github.com/technobonal/New-MindFMAgent" target="_blank" rel="noopener">Code</a>
+            </p>
+          </div>
+        </li>
+        <li>
+          <a class="shot" href="https://github.com/technobonal/DataQualityAgent" target="_blank" rel="noopener"><img src="img/ai/dataquality.webp" alt="DataQualityAgent screen with a data quality score and the problems found" loading="lazy" /></a>
+          <div class="info">
+            <h3>DataQualityAgent</h3>
+            <p>Finds data problems with pandas and fixes them from plain-language requests, with a full history of every change. In progress.</p>
+            <p class="card-links">
+              <a class="inline" href="https://github.com/technobonal/DataQualityAgent" target="_blank" rel="noopener">Code</a>
+            </p>
+          </div>
+        </li>
+        <li>
+          <a class="shot" href="https://frankagentdataia.streamlit.app/" target="_blank" rel="noopener"><img src="img/ai/analysis.webp" alt="Data analysis assistant screen with the list of reports it can create" loading="lazy" /></a>
+          <div class="info">
+            <h3>AI Data Analysis Assistant</h3>
+            <p>Upload a CSV to get automatic reports, ask questions and create charts in plain language. Built with LangChain.</p>
+            <p class="card-links">
+              <a class="inline" href="https://frankagentdataia.streamlit.app/" target="_blank" rel="noopener">Live demo</a> ·
+              <a class="inline" href="https://www.youtube.com/watch?v=vuNtr5jY3SY" target="_blank" rel="noopener">Video</a> ·
+              <a class="inline" href="https://github.com/technobonal/Agente_AnalisisdeDatosLangchain" target="_blank" rel="noopener">Code</a>
+            </p>
+          </div>
+        </li>
+      </ul>
     </section>
 
     <!-- ================= SKILLS ================= -->
