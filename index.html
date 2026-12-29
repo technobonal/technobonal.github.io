@@ -81,9 +81,9 @@
   <style>
     /* ---- TEMA Y VARIABLES ---- */
     :root {
-      --bg: #07120d;            /* fondo general verde muy oscuro */
-      --surface: #0d1c15e6;     /* tarjetas, apenas translucidas */
-      --border: #24483a;
+      --bg: #050706;            /* fondo general negro */
+      --surface: #0c1210e6;     /* tarjetas, apenas translucidas */
+      --border: #1f3029;
       --text: #e6edf3;          /* texto principal */
       --muted: #b3c4bb;         /* texto secundario */
       --accent: #4ade8b;        /* verde de enlaces/acento */
@@ -105,9 +105,9 @@
     /* ---- FONDO: manchas verdes difusas a los costados, en movimiento lento ---- */
     .aura { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
     .aura i { position: absolute; width: 74vmax; height: 74vmax; border-radius: 50%; will-change: transform; }
-    .aura i:nth-child(1) { left: -44vmax; top: -22vmax; background: radial-gradient(closest-side, #1fae5ccc, #1fae5c4d 52%, transparent); animation: mancha1 13s ease-in-out infinite alternate; }
-    .aura i:nth-child(2) { right: -46vmax; top: -4vmax; background: radial-gradient(closest-side, #2fd47abf, #1fae5c40 52%, transparent); animation: mancha2 16s ease-in-out infinite alternate; }
-    .aura i:nth-child(3) { left: -50vmax; bottom: -46vmax; background: radial-gradient(closest-side, #12a06fb3, #12a06f38 52%, transparent); animation: mancha3 19s ease-in-out infinite alternate; }
+    .aura i:nth-child(1) { left: -44vmax; top: -22vmax; background: radial-gradient(closest-side, #1fae5c66, #1fae5c3d 30%, #1fae5c17 62%, transparent); animation: mancha1 13s ease-in-out infinite alternate; }
+    .aura i:nth-child(2) { right: -46vmax; top: -4vmax; background: radial-gradient(closest-side, #1fae5c5c, #1fae5c36 30%, #1fae5c14 62%, transparent); animation: mancha2 16s ease-in-out infinite alternate; }
+    .aura i:nth-child(3) { left: -50vmax; bottom: -46vmax; background: radial-gradient(closest-side, #12a06f52, #12a06f30 30%, #12a06f12 62%, transparent); animation: mancha3 19s ease-in-out infinite alternate; }
     @keyframes mancha1 { to { transform: translate(9vmax, 26vmax) scale(1.12); } }
     @keyframes mancha2 { to { transform: translate(-8vmax, 20vmax) scale(.9); } }
     @keyframes mancha3 { to { transform: translate(12vmax, -20vmax) scale(1.1); } }
