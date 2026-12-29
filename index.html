@@ -65,7 +65,9 @@
       "LangGraph",
       "Python",
       "Oracle Cloud Infrastructure",
-      "Multi-agent systems"
+      "Multi-agent systems",
+      "Lean manufacturing",
+      "Kaizen"
     ],
     "sameAs": [
       "https://www.linkedin.com/in/franklinalejandrobonaldeai/",
@@ -79,12 +81,12 @@
   <style>
     /* ---- TEMA Y VARIABLES ---- */
     :root {
-      --bg: #0d1117;            /* fondo general oscuro */
-      --surface: #161b22;       /* tarjetas */
-      --border: #232b36;
+      --bg: #07120d;            /* fondo general verde muy oscuro */
+      --surface: #0d1c15e6;     /* tarjetas, apenas translucidas */
+      --border: #24483a;
       --text: #e6edf3;          /* texto principal */
-      --muted: #9aa7b4;         /* texto secundario */
-      --accent: #58a6ff;        /* azul de enlaces/acento */
+      --muted: #b3c4bb;         /* texto secundario */
+      --accent: #4ade8b;        /* verde de enlaces/acento */
       --accent-2: #7ee787;      /* verde de apoyo */
     }
 
@@ -99,6 +101,16 @@
     }
 
     .wrap { max-width: 820px; margin: 0 auto; padding: 0 20px; }
+
+    /* ---- FONDO: manchas verdes difusas a los costados, en movimiento lento ---- */
+    .aura { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+    .aura i { position: absolute; width: 74vmax; height: 74vmax; border-radius: 50%; will-change: transform; }
+    .aura i:nth-child(1) { left: -44vmax; top: -22vmax; background: radial-gradient(closest-side, #1fae5ccc, #1fae5c4d 52%, transparent); animation: mancha1 13s ease-in-out infinite alternate; }
+    .aura i:nth-child(2) { right: -46vmax; top: -4vmax; background: radial-gradient(closest-side, #2fd47abf, #1fae5c40 52%, transparent); animation: mancha2 16s ease-in-out infinite alternate; }
+    .aura i:nth-child(3) { left: -50vmax; bottom: -46vmax; background: radial-gradient(closest-side, #12a06fb3, #12a06f38 52%, transparent); animation: mancha3 19s ease-in-out infinite alternate; }
+    @keyframes mancha1 { to { transform: translate(9vmax, 26vmax) scale(1.12); } }
+    @keyframes mancha2 { to { transform: translate(-8vmax, 20vmax) scale(.9); } }
+    @keyframes mancha3 { to { transform: translate(12vmax, -20vmax) scale(1.1); } }
 
     /* ---- HERO ---- */
     header { padding: 80px 0 48px; }
@@ -121,7 +133,7 @@
       transition: border-color .2s ease, transform .1s ease;
     }
     .btn:hover { border-color: var(--accent); transform: translateY(-1px); }
-    .btn.primary { background: var(--accent); color: #06101f; border-color: var(--accent); }
+    .btn.primary { background: var(--accent); color: #04170d; border-color: var(--accent); }
 
     /* ---- SECCIONES ---- */
     section { padding: 36px 0; border-top: 1px solid var(--border); }
@@ -143,6 +155,44 @@
       border-radius: 999px; padding: 6px 14px; font-size: 0.9rem; color: var(--muted);
     }
 
+    /* ---- LEAN MANUFACTURING: collage de casos, de rojo (antes) a verde (despues) ---- */
+    .lean-intro { color: var(--muted); max-width: 65ch; }
+    .lean-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+    button.btn { font: inherit; font-weight: 500; cursor: pointer; }
+    .collage {
+      list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+      width: min(1120px, 100vw - 40px); margin: 28px 0 0 50%; transform: translateX(-50%);
+    }
+    .collage li:first-child { grid-column: span 2; grid-row: span 2; }
+    .collage a {
+      display: grid; grid-template-rows: minmax(0, 1fr) auto; height: 100%; aspect-ratio: 1.06; overflow: hidden;
+      border-radius: 14px; border: 2px solid #e0564b; background: #f7f8f9; color: #14202b; text-decoration: none;
+      animation: borde 4.4s linear infinite; animation-delay: calc(var(--i) * .35s);
+    }
+    .collage img { grid-area: 1 / 1; width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+    .collage .after { opacity: 0; animation: cambio 4.4s linear infinite; animation-delay: calc(var(--i) * .35s); }
+    .collage span {
+      grid-area: 2 / 1; padding: 9px 12px; background: #fff;
+      font-size: .86rem; font-weight: 600; line-height: 1.3;
+    }
+    .collage li:first-child span { font-size: 1.05rem; padding: 13px 18px; }
+    /* Rojo 1,7 s, cambio 0,45 s, verde 1,8 s, vuelta 0,45 s */
+    @keyframes cambio { 0%, 39% { opacity: 0; } 49%, 90% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes borde { 0%, 39% { border-color: #e0564b; } 49%, 90% { border-color: #2fd47a; } 100% { border-color: #e0564b; } }
+    /* En pausa queda a la vista la solucion */
+    .collage.paused a { animation: none; border-color: #2fd47a; }
+    .collage.paused .after { animation: none; opacity: 1; }
+    @media (max-width: 760px) {
+      .collage { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .collage a { aspect-ratio: .95; } .collage span { font-size: .8rem; padding: 7px 9px; min-height: 48px; }
+    }
+    /* Sin movimiento para quien lo pide en su sistema */
+    @media (prefers-reduced-motion: reduce) {
+      .aura i, .collage a, .collage .after { animation: none; }
+      .collage a { border-color: #2fd47a; } .collage .after { opacity: 1; }
+      #lean-pause { display: none; }
+    }
+
     footer { padding: 40px 0 60px; color: var(--muted); font-size: 0.9rem; }
 
     a.inline { color: var(--accent); text-decoration: none; }
@@ -151,6 +201,8 @@
 </head>
 
 <body>
+  <!-- Fondo verde difuso, solo decorativo -->
+  <div class="aura" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="wrap">
 
     <!-- ================= HERO ================= -->
@@ -230,6 +282,68 @@
       </div>
     </section>
 
+    <!-- ================= LEAN MANUFACTURING ================= -->
+    <section id="lean">
+      <h2>Lean Manufacturing</h2>
+      <p class="lean-intro">
+        Before AI, I spent 8+ years improving operations with Lean and Kaizen. I still work the same way:
+        go and see, find the root cause, fix it with the team. Here are nine of my Kaizen: eight for
+        5/25 Ice Cream in Argentina (seven implemented and one proposal) and one for Mitsubishi Motors
+        in Venezuela. Red shows the problem, green shows the change.
+      </p>
+      <ul class="collage" id="collage">
+          <li style="--i:0"><a href="https://technobonal.github.io/kaizen-sao-paulo/#casos">
+            <img src="img/lean/fuso-antes.webp" alt="3D drawing, before: flat red cart" loading="lazy" />
+            <img class="after" src="img/lean/fuso-depois.webp" alt="3D drawing, after: green cart with labelled screw compartments" loading="lazy" />
+            <span>Screw cart for the assembly line, Mitsubishi Fuso</span>
+          </a></li>
+          <li style="--i:1"><a href="https://technobonal.github.io/kaizen-sao-paulo/#casos">
+            <img src="img/lean/escada-antes.webp" alt="3D drawing, before: loose red ladder on a tank" loading="lazy" />
+            <img class="after" src="img/lean/escada-depois.webp" alt="3D drawing, after: fixed green ladder with handrails and platform" loading="lazy" />
+            <span>Safe ladder for tank cleaning</span>
+          </a></li>
+          <li style="--i:2"><a href="https://technobonal.github.io/kaizen-sao-paulo/#casos">
+            <img src="img/lean/corredor-antes.webp" alt="3D drawing, before: red tank blocking the forklift aisle" loading="lazy" />
+            <img class="after" src="img/lean/corredor-depois.webp" alt="3D drawing, after: green tank moved next to the wall" loading="lazy" />
+            <span>Clear aisle for the forklift</span>
+          </a></li>
+          <li style="--i:3"><a href="https://technobonal.github.io/kaizen-sao-paulo/#casos">
+            <img src="img/lean/oficina-antes.webp" alt="3D drawing, before: cluttered red workbench" loading="lazy" />
+            <img class="after" src="img/lean/oficina-depois.webp" alt="3D drawing, after: green board with a place for every tool" loading="lazy" />
+            <span>5S tool board</span>
+          </a></li>
+          <li style="--i:4"><a href="https://technobonal.github.io/kaizen-sao-paulo/#casos">
+            <img src="img/lean/limpeza-antes.webp" alt="3D drawing, before: mixed red materials and tools" loading="lazy" />
+            <img class="after" src="img/lean/limpeza-depois.webp" alt="3D drawing, after: sorted and identified green boxes" loading="lazy" />
+            <span>Workshop sorting</span>
+          </a></li>
+          <li style="--i:5"><a href="https://technobonal.github.io/kaizen-sao-paulo/#casos">
+            <img src="img/lean/jaula-antes.webp" alt="3D drawing, before: red foam tubes on the floor" loading="lazy" />
+            <img class="after" src="img/lean/jaula-depois.webp" alt="3D drawing, after: green cage storing the tubes by size" loading="lazy" />
+            <span>Cage from recycled pallets</span>
+          </a></li>
+          <li style="--i:6"><a href="https://technobonal.github.io/kaizen-sao-paulo/#casos">
+            <img src="img/lean/painel-antes.webp" alt="3D drawing, before: unprotected red panel" loading="lazy" />
+            <img class="after" src="img/lean/painel-depois.webp" alt="3D drawing, after: green guard around the panel" loading="lazy" />
+            <span>Control panel guard</span>
+          </a></li>
+          <li style="--i:7"><a href="https://technobonal.github.io/kaizen-sao-paulo/#casos">
+            <img src="img/lean/tomada-antes.webp" alt="3D drawing, before: exposed red plug" loading="lazy" />
+            <img class="after" src="img/lean/tomada-depois.webp" alt="3D drawing, after: green cage around the plug" loading="lazy" />
+            <span>Power plug guard</span>
+          </a></li>
+          <li style="--i:8"><a href="https://technobonal.github.io/kaizen-sao-paulo/#casos">
+            <img src="img/lean/racks-antes.webp" alt="3D drawing, before: current warehouse with red racks" loading="lazy" />
+            <img class="after" src="img/lean/racks-depois.webp" alt="3D drawing, after: proposed green racks over the aisle" loading="lazy" />
+            <span>Overhead racks (proposal)</span>
+          </a></li>
+      </ul>
+      <div class="lean-actions">
+        <a class="btn primary" href="https://technobonal.github.io/kaizen-sao-paulo/">See the nine cases</a>
+        <button class="btn" type="button" id="lean-pause" >Pause animation</button>
+      </div>
+    </section>
+
     <!-- ================= FOOTER ================= -->
     <footer>
       <p>© <span id="year"></span> Franklin Alejandro Bonalde · São Paulo, Brazil ·
@@ -245,6 +359,12 @@
   <script>
     // Rellena el año actual en el footer de forma automatica (se actualiza solo cada año).
     document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Pausa o reanuda el collage de Lean.
+    document.getElementById("lean-pause").addEventListener("click", function () {
+      const paused = document.getElementById("collage").classList.toggle("paused");
+      this.textContent = paused ? "Play animation" : "Pause animation";
+    });
   </script>
 </body>
 </html>
