@@ -21,19 +21,27 @@
   <meta name="google-site-verification" content="nbF8at8nWf_xtedfskc-dZoz3GMug4XYVR5P7Dgu9Bc" />
 
   <!-- TITULO: el factor SEO mas fuerte. Tu nombre primero, luego el rol. -->
-  <title>Franklin Alejandro Bonalde (Frank Bonalde) — AI Engineer | Agentic Systems &amp; RAG</title>
+  <title>Franklin Alejandro Bonalde (Frank Bonalde) — AI Engineer | AI Agents, RAG &amp; Lean</title>
 
   <!-- DESCRIPCION: es el texto que Google muestra bajo el titulo en los resultados. -->
-  <meta name="description" content="Franklin Alejandro Bonalde (Frank Bonalde) — AI Engineer based in São Paulo, Brazil. Specialist in agentic systems, RAG, and multi-agent architectures with LangChain, LangGraph and Python on Oracle Cloud Infrastructure." />
+  <meta name="description" content="Franklin Alejandro Bonalde (Frank Bonalde). Industrial engineer building AI agents that fix real operations problems. 8+ years in Lean and Kaizen, now with RAG, LangGraph and Python. São Paulo, Brazil." />
 
   <!-- CANONICA: le dice a Google cual es la URL oficial de esta pagina. -->
   <link rel="canonical" href="https://technobonal.github.io/" />
 
   <!-- OPEN GRAPH: controla como se ve el enlace al compartirlo (LinkedIn, WhatsApp). -->
   <meta property="og:type" content="profile" />
-  <meta property="og:title" content="Franklin Alejandro Bonalde — AI Engineer | Agentic Systems & RAG" />
-  <meta property="og:description" content="AI Engineer specialized in agentic systems and RAG. São Paulo, Brazil." />
+  <meta property="og:title" content="Franklin Alejandro Bonalde — AI Engineer &amp; Industrial Engineer" />
+  <meta property="og:description" content="Industrial engineer building AI agents that fix real operations problems. 8+ years in Lean and Kaizen, now with RAG, LangGraph and Python. São Paulo, Brazil." />
   <meta property="og:url" content="https://technobonal.github.io/" />
+  <meta property="og:image" content="https://technobonal.github.io/img/share.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Franklin Alejandro Bonalde, AI engineer and industrial engineer, with an AI agent screen and a Lean cart drawing" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Icono de la pestana: iniciales FB -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050706'/%3E%3Ctext x='32' y='43' font-family='Arial' font-size='30' font-weight='700' text-anchor='middle' fill='%234ade8b'%3EFB%3C/text%3E%3C/svg%3E" />
 
   <!--
     DATOS ESTRUCTURADOS schema.org/Person — EL NUCLEO DE LA ESTRATEGIA.
@@ -51,7 +59,7 @@
     "alternateName": ["Frank Bonalde", "Franklin Bonalde"],
     "url": "https://technobonal.github.io/",
     "jobTitle": "AI Engineer",
-    "description": "AI Engineer specialized in agentic systems, RAG and multi-agent architectures.",
+    "description": "Industrial engineer building AI agents, RAG and multi-agent systems for operations.",
     "address": {
       "@type": "PostalAddress",
       "addressLocality": "São Paulo",
@@ -111,6 +119,22 @@
     @keyframes mancha1 { to { transform: translate(9vmax, 26vmax) scale(1.12); } }
     @keyframes mancha2 { to { transform: translate(-8vmax, 20vmax) scale(.9); } }
     @keyframes mancha3 { to { transform: translate(12vmax, -20vmax) scale(1.1); } }
+
+    /* ---- MENU FIJO ---- */
+    html { scroll-behavior: smooth; }
+    .bar { position: sticky; top: 0; z-index: 10; background: #050706d9; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid #ffffff14; }
+    .bar-in { max-width: 1800px; margin: 0 auto; padding: 0 max(20px, 2.2vw); display: flex; align-items: center; gap: clamp(4px, 1.4vw, 22px); }
+    .bar a { padding: 18px 10px; color: #d3dfd8; text-decoration: none; font-weight: 500; }
+    .bar a:hover { color: var(--accent); }
+    .bar .brand { margin-right: auto; padding-left: 0; color: var(--text); font-weight: 700; }
+    section[id] { scroll-margin-top: 20px; }
+    @media (max-width: 420px) { .bar a { padding: 16px 7px; font-size: .95rem; } }
+    /* Foco del teclado bien visible sobre el negro */
+    a:focus-visible, button:focus-visible { outline: 3px solid #fff; outline-offset: 4px; border-radius: 8px; }
+    /* Enlaces a perfiles: secundarios, debajo de los botones */
+    .links.profiles { margin-top: 26px; gap: 28px; }
+    .links.profiles a { padding: 6px 0; }
+    .contact-links { margin-top: clamp(32px, 4vw, 56px); }
 
     /* ---- HERO ---- */
     header { padding: clamp(80px, 10vw, 160px) 0 clamp(40px, 4vw, 70px); }
@@ -210,6 +234,7 @@
     }
     /* Sin movimiento para quien lo pide en su sistema */
     @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
       .aura i, .collage a, .collage .after { animation: none; }
       .shot { transition: none; }
       .collage a { border-color: #2fd47a; } .collage .after { opacity: 1; }
@@ -221,10 +246,10 @@
     a.inline { color: var(--accent); text-decoration: none; }
     a.inline:hover { text-decoration: underline; }
     /* WhatsApp: boton fijo abajo a la derecha; en celular queda solo el icono */
-    .wa{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;gap:10px;padding:14px 22px 14px 18px;border-radius:99px;background:#2bdc72;color:#04210f;font-weight:700;font-size:17px;line-height:1.2;text-decoration:none;box-shadow:0 10px 30px #00000059;transition:transform .2s ease}
+    .wa{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;gap:10px;padding:14px 22px 14px 18px;border-radius:99px;background:#2bdc72;color:#04210f;font-weight:700;font-size:17px;line-height:1.2;text-decoration:none;box-shadow:0 10px 30px #00000059;transition:transform .25s ease,visibility .25s}
     .wa:hover{transform:translateY(-3px)}
     .wa:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 6px #04210f}
-    @media(max-width:700px){footer{padding-bottom:110px}.wa{padding:15px}.wa span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+    @media(max-width:700px){footer{padding-bottom:110px}footer a{display:inline-block;padding:8px 0}.wa.oculto{transform:translateY(120px);visibility:hidden}.wa{padding:15px}.wa span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
     @media(prefers-reduced-motion:reduce){.wa{transition:none}}
   </style>
 </head>
@@ -232,51 +257,55 @@
 <body>
   <!-- Fondo verde difuso, solo decorativo -->
   <div class="aura" aria-hidden="true"><i></i><i></i><i></i></div>
-  <div class="wrap">
+  <!-- Menu fijo: tres destinos -->
+  <nav class="bar" aria-label="Main">
+    <div class="bar-in">
+      <a class="brand" href="#top">Frank Bonalde</a>
+      <a href="#projects">Projects</a>
+      <a href="#lean">Lean</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <div class="wrap" id="top">
 
     <!-- ================= HERO ================= -->
     <header>
       <!-- H1 con el nombre: refuerza la señal del <title> para el buscador. -->
       <h1>Franklin Alejandro Bonalde<br /><span class="role">Frank Bonalde · AI Engineer</span></h1>
       <p class="tagline">
-        I build agentic systems and RAG applications — multi-agent architectures
-        with LangChain, LangGraph and Python, deployed on Oracle Cloud Infrastructure.
+        Industrial engineer building AI agents that fix real operations problems.
+        8+ years in Lean and Kaizen, now with RAG, LangGraph and Python.
         Based in São Paulo, Brazil.
       </p>
       <div class="links">
+        <a class="btn primary" href="#projects">See my projects</a>
+        <a class="btn" href="#lean">Lean cases</a>
+      </div>
+      <div class="links profiles">
         <!-- Estos enlaces son los que agrupan tu identidad. Manten las URLs exactas. -->
-        <a class="btn primary" href="https://www.linkedin.com/in/franklinalejandrobonaldeai/" target="_blank" rel="me noopener">LinkedIn</a>
-        <a class="btn" href="https://github.com/technobonal" target="_blank" rel="me noopener">GitHub</a>
+        <a class="inline" href="https://www.linkedin.com/in/franklinalejandrobonaldeai/" target="_blank" rel="me noopener">LinkedIn</a>
+        <a class="inline" href="https://github.com/technobonal" target="_blank" rel="me noopener">GitHub</a>
       </div>
     </header>
+
+    <main>
 
     <!-- ================= SOBRE MI ================= -->
     <section>
       <h2>About</h2>
       <p class="about">
-        AI Engineer focused on turning language models into reliable, production-ready
-        systems. My work centers on agentic orchestration, retrieval-augmented generation,
-        and the engineering around them: evaluation, guardrails, and cloud deployment.
-        I have experience shipping Python and Node.js applications to OCI with Nginx and HTTPS.
+        In factories and warehouses I learned to look for the root cause before fixing anything.
+        I build AI agents the same way: I connect them to real documents and data, test them,
+        add guardrails and deploy them on Oracle Cloud.
       </p>
     </section>
 
     <!-- ================= PROYECTOS DE IA (collage con capturas reales) ================= -->
     <section id="projects">
       <h2>AI engineering projects</h2>
-      <p class="about">Six applications I built, from RAG assistants to multi-agent systems. These are real screens of each one.</p>
+      <p class="about">Six applications I built, from RAG assistants to multi-agent systems. These are real screens of each one; most interfaces are in Spanish.</p>
       <ul class="rows">
-        <li>
-          <a class="shot" href="https://www.linkedin.com/feed/update/urn:li:activity:7535160503002783744/" target="_blank" rel="noopener"><img src="img/ai/fidalia.webp" alt="Fidalia screen with the review panel, a vertical video slide and the creative team panel" loading="lazy" /></a>
-          <div class="info">
-            <h3>MultiagentContentCreation (Fidalia)</h3>
-            <p>Four AI agents turn PDFs, URLs and technical documents into Instagram carousels. A reviewer checks every claim against the source, and a person gives the final approval. In progress.</p>
-            <p class="card-links">
-              <a href="https://www.linkedin.com/feed/update/urn:li:activity:7535160503002783744/" target="_blank" rel="noopener">Demo post</a>
-              <a href="https://github.com/technobonal/MultiagentContentCreation" target="_blank" rel="noopener">Code</a>
-            </p>
-          </div>
-        </li>
         <li>
           <a class="shot" href="https://agentrootcausebyfranklinbonalde-5zkiunymzjan4qxk5nmwsc.streamlit.app/" target="_blank" rel="noopener"><img src="img/ai/logiscore.webp" alt="LogisCore screen with the root cause of a double charge and its solution" loading="lazy" /></a>
           <div class="info">
@@ -288,6 +317,17 @@
               <a href="https://dev.to/technobonal/building-a-root-cause-analysis-agent-with-rag-and-the-first-thing-that-broke-2k2" target="_blank" rel="noopener">Article</a>
               <a href="https://huggingface.co/spaces/technobonal/logiscore-root-cause-agent" target="_blank" rel="noopener">Hugging Face</a>
               <a href="https://github.com/technobonal/AgentRootCauseByRAG" target="_blank" rel="noopener">Code</a>
+            </p>
+          </div>
+        </li>
+        <li>
+          <a class="shot" href="https://www.linkedin.com/feed/update/urn:li:activity:7535160503002783744/" target="_blank" rel="noopener"><img src="img/ai/fidalia.webp" alt="Fidalia screen with the review panel, a vertical video slide and the creative team panel" loading="lazy" /></a>
+          <div class="info">
+            <h3>MultiagentContentCreation (Fidalia)</h3>
+            <p>Four AI agents turn PDFs, URLs and technical documents into Instagram carousels. A reviewer checks every claim against the source, and a person gives the final approval. In progress.</p>
+            <p class="card-links">
+              <a href="https://www.linkedin.com/feed/update/urn:li:activity:7535160503002783744/" target="_blank" rel="noopener">Demo post</a>
+              <a href="https://github.com/technobonal/MultiagentContentCreation" target="_blank" rel="noopener">Code</a>
             </p>
           </div>
         </li>
@@ -418,6 +458,18 @@
       </div>
     </section>
 
+    <!-- ================= CONTACTO ================= -->
+    <section id="contact">
+      <h2>Contact</h2>
+      <p class="about">Do you have a process that keeps failing, or a role that needs both AI and operations? Write to me.</p>
+      <div class="links contact-links">
+        <a class="btn primary" href="mailto:technobonal@gmail.com">technobonal@gmail.com</a>
+        <a class="btn" href="https://www.linkedin.com/in/franklinalejandrobonaldeai/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </section>
+
+    </main>
+
     <!-- ================= FOOTER ================= -->
     <footer>
       <p>© <span id="year"></span> Franklin Alejandro Bonalde · São Paulo, Brazil ·
@@ -442,6 +494,17 @@
       const paused = document.getElementById("collage").classList.toggle("paused");
       this.textContent = paused ? "Play animation" : "Pause animation";
     });
+
+    // En el celular, WhatsApp se esconde al bajar (para no tapar el texto) y vuelve al subir o al final.
+    const wa = document.querySelector(".wa");
+    let previo = scrollY;
+    addEventListener("scroll", () => {
+      const alFinal = innerHeight + scrollY > document.documentElement.scrollHeight - 200;
+      if (Math.abs(scrollY - previo) > 8) {
+        wa.classList.toggle("oculto", scrollY > previo && scrollY > 200 && !alFinal);
+        previo = scrollY;
+      }
+    }, { passive: true });
   </script>
 </body>
 </html>
