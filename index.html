@@ -220,6 +220,12 @@
 
     a.inline { color: var(--accent); text-decoration: none; }
     a.inline:hover { text-decoration: underline; }
+    /* WhatsApp: boton fijo abajo a la derecha; en celular queda solo el icono */
+    .wa{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;gap:10px;padding:14px 22px 14px 18px;border-radius:99px;background:#2bdc72;color:#04210f;font-weight:700;font-size:17px;line-height:1.2;text-decoration:none;box-shadow:0 10px 30px #00000059;transition:transform .2s ease}
+    .wa:hover{transform:translateY(-3px)}
+    .wa:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 6px #04210f}
+    @media(max-width:700px){footer{padding-bottom:110px}.wa{padding:15px}.wa span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+    @media(prefers-reduced-motion:reduce){.wa{transition:none}}
   </style>
 </head>
 
@@ -423,6 +429,9 @@
     </footer>
 
   </div>
+
+  <!-- WhatsApp -->
+  <a class="wa" href="https://wa.me/5511934923168?text=Hi%20Franklin%2C%20I%20saw%20your%20portfolio%20and%20I%20would%20like%20to%20talk." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/><path d="M8 9h8M8 12h5"/></svg><span>Chat on WhatsApp</span></a>
 
   <script>
     // Rellena el año actual en el footer de forma automatica (se actualiza solo cada año).
