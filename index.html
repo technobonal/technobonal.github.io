@@ -122,7 +122,7 @@
 
     /* ---- MENU FIJO ---- */
     html { scroll-behavior: smooth; }
-    .bar { position: sticky; top: 0; z-index: 10; background: #050706d9; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid #ffffff14; }
+    .bar { position: sticky; top: 0; z-index: 10; background: #050706f5; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid #ffffff14; }
     .bar-in { max-width: 1800px; margin: 0 auto; padding: 0 max(20px, 2.2vw); display: flex; align-items: center; gap: clamp(4px, 1.4vw, 22px); }
     .bar a { padding: 18px 10px; color: #d3dfd8; text-decoration: none; font-weight: 500; }
     .bar a:hover { color: var(--accent); }
@@ -134,7 +134,14 @@
     /* Enlaces a perfiles: secundarios, debajo de los botones */
     .links.profiles { margin-top: 26px; gap: 28px; }
     .links.profiles a { padding: 6px 0; }
-    .contact-links { margin-top: clamp(32px, 4vw, 56px); }
+    /* ---- CONTACTO: panel de cierre, mensaje a la izquierda y accion a la derecha ---- */
+    #contact { padding: 0; scroll-margin-top: 110px; }
+    .cta { display: grid; grid-template-columns: 1.7fr auto; gap: clamp(28px, 5vw, 90px); align-items: center; padding: clamp(32px, 4.6vw, 76px); border: 1px solid #2c5a42; border-radius: 28px; background: radial-gradient(120% 160% at 0 0, #1fae5c40, transparent 60%), var(--surface); }
+    .cta h2 { margin-bottom: 16px; }
+    .cta .about { font-size: clamp(1.1rem, 1.6vw, 1.55rem); max-width: 40ch; }
+    .contact-links { flex-direction: column; }
+    .contact-links .btn { justify-content: center; text-align: center; padding: 15px 28px; font-size: 1.05rem; }
+    @media (max-width: 760px) { .cta { grid-template-columns: 1fr; border-radius: 22px; } }
 
     /* ---- HERO ---- */
     header { padding: clamp(80px, 10vw, 160px) 0 clamp(40px, 4vw, 70px); }
@@ -244,7 +251,7 @@
       #lean-pause { display: none; }
     }
 
-    footer { padding: clamp(72px, 11vw, 170px) 0 clamp(80px, 8vw, 120px); color: var(--muted); font-size: 0.9rem; }
+    footer { padding: clamp(40px, 4.4vw, 72px) 0 clamp(40px, 3.6vw, 56px); color: var(--muted); font-size: 0.9rem; }
 
     a.inline { color: var(--accent); text-decoration: none; }
     a.inline:hover { text-decoration: underline; }
@@ -464,11 +471,15 @@
 
     <!-- ================= CONTACTO ================= -->
     <section id="contact">
+      <div class="cta">
+      <div>
       <h2>Contact</h2>
       <p class="about">Do you have a process that keeps failing, or a role that needs both AI and operations? Write to me.</p>
+      </div>
       <div class="links contact-links">
         <a class="btn primary" href="mailto:technobonal@gmail.com">technobonal@gmail.com</a>
         <a class="btn" href="https://www.linkedin.com/in/franklinalejandrobonaldeai/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
       </div>
     </section>
 
