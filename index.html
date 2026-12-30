@@ -193,6 +193,9 @@
     .info { min-width: 0; }
     .info h3 { font-size: clamp(1.6rem, 2.9vw, 2.9rem); line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 24px; overflow-wrap: anywhere; }
     .info p { color: #d3dfd8; font-size: clamp(1.1rem, 1.75vw, 1.65rem); line-height: 1.65; }
+    /* Resultado: lo que mejora, destacado con una linea verde */
+    .info .result { margin-top: 22px; padding-left: 18px; border-left: 3px solid var(--accent); }
+    .info .result strong { color: var(--accent); }
     /* Enlaces como pastillas, con espacio para tocar en el celular */
     .info .card-links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
     .info .card-links a { padding: 10px 22px; border: 1px solid var(--border); border-radius: 999px; font-size: clamp(.95rem, 1.15vw, 1.1rem); line-height: 1.5; color: var(--text); text-decoration: none; transition: border-color .2s ease; }
@@ -311,6 +314,7 @@
           <div class="info">
             <h3>LogisCore Root Cause Agent</h3>
             <p>Ask about an incident in plain language and get the root cause, the fix, a confidence level and the sources. RAG with Groq and Pinecone.</p>
+            <p class="result"><strong>About 3 seconds per answer.</strong> By hand, a beginner could need around 20 minutes (my estimate).</p>
             <p class="card-links">
               <a href="https://agentrootcausebyfranklinbonalde-5zkiunymzjan4qxk5nmwsc.streamlit.app/" target="_blank" rel="noopener">Live demo</a>
               <a href="https://www.youtube.com/watch?v=-1gnQFSfT1w" target="_blank" rel="noopener">Video</a>
