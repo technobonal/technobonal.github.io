@@ -157,8 +157,8 @@
 
     /* ---- PROYECTOS DE IA: patron zigzag ancho, un proyecto por fila y mucho aire ---- */
     .rows { list-style: none; display: grid; gap: clamp(140px, 25vw, 400px); margin-top: clamp(60px, 7.2vw, 112px); }
-    .rows li { display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(36px, 5vw, 96px); align-items: center; }
-    .rows li:nth-child(even) { grid-template-columns: 1fr 1.5fr; }
+    .rows li { display: grid; grid-template-columns: 1.12fr 1fr; gap: clamp(36px, 4.4vw, 84px); align-items: center; }
+    .rows li:nth-child(even) { grid-template-columns: 1fr 1.12fr; }
     .rows li:nth-child(even) .shot { order: 2; }
     .shot {
       display: block; min-width: 0; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 20px;
@@ -167,11 +167,11 @@
     .shot:hover { border-color: var(--accent); }
     .shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
     .info { min-width: 0; }
-    .info h3 { font-size: clamp(1.5rem, 2.3vw, 2.2rem); line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 24px; overflow-wrap: anywhere; }
-    .info p { color: var(--muted); font-size: clamp(1.05rem, 1.25vw, 1.2rem); line-height: 1.7; max-width: 46ch; }
+    .info h3 { font-size: clamp(1.6rem, 2.9vw, 2.9rem); line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 24px; overflow-wrap: anywhere; }
+    .info p { color: #d3dfd8; font-size: clamp(1.1rem, 1.75vw, 1.65rem); line-height: 1.65; }
     /* Enlaces como pastillas, con espacio para tocar en el celular */
-    .info .card-links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; max-width: none; }
-    .info .card-links a { padding: 8px 18px; border: 1px solid var(--border); border-radius: 999px; font-size: .95rem; line-height: 1.5; color: var(--text); text-decoration: none; transition: border-color .2s ease; }
+    .info .card-links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
+    .info .card-links a { padding: 10px 22px; border: 1px solid var(--border); border-radius: 999px; font-size: clamp(.95rem, 1.15vw, 1.1rem); line-height: 1.5; color: var(--text); text-decoration: none; transition: border-color .2s ease; }
     .info .card-links a:first-child { border-color: var(--accent); color: var(--accent); }
     .info .card-links a:hover { border-color: var(--accent); }
     @media (max-width: 860px) { .rows li, .rows li:nth-child(even) { grid-template-columns: 1fr; gap: 32px; } .rows li:nth-child(even) .shot { order: 0; } }
