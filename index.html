@@ -342,10 +342,13 @@
           </div>
         </li>
         <li>
-          <a class="shot" href="https://www.linkedin.com/feed/update/urn:li:activity:7535160503002783744/" target="_blank" rel="noopener"><img src="img/ai/fidalia.webp" alt="Fidalia screen with the review panel, a vertical video slide and the creative team panel" loading="lazy" /></a>
+          <div class="shot video">
+            <video controls playsinline preload="none" poster="img/ai/fidalia-video.webp" width="1280" height="720" aria-label="Fidalia demo video, 43 seconds, captions in English, with music"><source src="video/fidalia-demo.mp4" type="video/mp4" /></video>
+            <button type="button" class="play" aria-label="Play the Fidalia demo video"><span aria-hidden="true"></span>Watch the demo · 43 s</button>
+          </div>
           <div class="info">
             <h3>MultiagentContentCreation (Fidalia)</h3>
-            <p>Four AI agents turn PDFs, URLs and technical documents into Instagram carousels. A reviewer checks every claim against the source, and a person gives the final approval. In progress.</p>
+            <p>Four AI agents turn PDFs, URLs and technical documents into Instagram carousels, posters and Reels. A reviewer checks every claim against the source, and a person gives the final approval. In progress.</p>
             <p class="card-links">
               <a href="https://www.linkedin.com/feed/update/urn:li:activity:7535160503002783744/" target="_blank" rel="noopener">Demo post</a>
               <a href="https://github.com/technobonal/MultiagentContentCreation" target="_blank" rel="noopener">Code</a>
@@ -532,13 +535,15 @@
     }, { passive: true });
   </script>
 <script>
-    // Video de LogisCore: el boton lo inicia con sonido y se oculta mientras hay controles
-    (() => {
-      const box = document.querySelector('.shot.video'), v = box.querySelector('video'), b = box.querySelector('.play');
+    // Videos de proyectos: el boton inicia el video con sonido y se oculta mientras hay controles
+    document.querySelectorAll('.shot.video').forEach((box) => {
+      const v = box.querySelector('video'), b = box.querySelector('.play');
       v.controls = false; // sin JavaScript quedan los controles normales
       b.addEventListener('click', () => { v.controls = true; b.hidden = true; v.play(); v.focus(); });
+      // Al empezar uno, se pausan los demas para que no se mezcle la musica
+      v.addEventListener('play', () => document.querySelectorAll('.shot.video video').forEach((o) => { if (o !== v) o.pause(); }));
       v.addEventListener('ended', () => { v.controls = false; b.hidden = false; v.load(); });
-    })();
+    });
   </script>
 </body>
 </html>
