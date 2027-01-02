@@ -196,6 +196,13 @@
       border: 1px solid var(--border); box-shadow: 0 30px 80px -30px #1fae5c59; transition: border-color .25s ease;
     }
     .shot:hover { border-color: var(--accent); }
+    /* Video dentro de la pagina: portada con boton y, al tocarlo, los controles del navegador */
+    .shot.video { position: relative; aspect-ratio: 16 / 9; height: auto; }
+    .shot.video video { display: block; width: 100%; height: 100%; object-fit: cover; background: #050706; }
+    .play { position: absolute; left: 50%; bottom: 8%; transform: translateX(-50%); display: flex; align-items: center; gap: 14px; white-space: nowrap; padding: clamp(11px, 1.2vw, 16px) 24px; border: 0; border-radius: 999px; background: var(--accent); color: #04140b; font-family: inherit; font-weight: 700; font-size: 1rem; line-height: 1; cursor: pointer; box-shadow: 0 10px 40px #000a; }
+    .play:hover { filter: brightness(1.1); }
+    .play span { border-left: 15px solid; border-top: 10px solid transparent; border-bottom: 10px solid transparent; }
+    .play[hidden] { display: none; }
     .shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
     .info { min-width: 0; }
     .info h3 { font-size: clamp(1.6rem, 2.9vw, 2.9rem); line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 24px; overflow-wrap: anywhere; }
@@ -317,14 +324,17 @@
       <p class="about">Six applications I built, from RAG assistants to multi-agent systems. These are real screens of each one; most interfaces are in Spanish.</p>
       <ul class="rows">
         <li>
-          <a class="shot" href="https://agentrootcausebyfranklinbonalde-5zkiunymzjan4qxk5nmwsc.streamlit.app/" target="_blank" rel="noopener"><img src="img/ai/logiscore.webp" alt="LogisCore screen with the root cause of a double charge and its solution" loading="lazy" /></a>
+          <div class="shot video">
+            <video controls playsinline preload="none" poster="img/ai/logiscore-video.webp" width="1280" height="720" aria-label="LogisCore demo video, one minute, captions in Portuguese, with music"><source src="video/logiscore-demo.mp4" type="video/mp4" /></video>
+            <button type="button" class="play" aria-label="Play the LogisCore demo video"><span aria-hidden="true"></span>Watch the demo · 1 min</button>
+          </div>
           <div class="info">
             <h3>LogisCore Root Cause Agent</h3>
             <p>Ask about an incident in plain language and get the root cause, the fix, a confidence level and the sources. RAG with Groq and Pinecone.</p>
             <p class="result"><strong>About 3 seconds per answer.</strong> By hand, a beginner could need around 20 minutes (my estimate).</p>
             <p class="card-links">
               <a href="https://agentrootcausebyfranklinbonalde-5zkiunymzjan4qxk5nmwsc.streamlit.app/" target="_blank" rel="noopener">Live demo</a>
-              <a href="https://www.youtube.com/watch?v=-1gnQFSfT1w" target="_blank" rel="noopener">Video</a>
+              <a href="https://www.youtube.com/watch?v=lnAfE1Uk-xI" target="_blank" rel="noopener">Video on YouTube</a>
               <a href="https://dev.to/technobonal/building-a-root-cause-analysis-agent-with-rag-and-the-first-thing-that-broke-2k2" target="_blank" rel="noopener">Article</a>
               <a href="https://huggingface.co/spaces/technobonal/logiscore-root-cause-agent" target="_blank" rel="noopener">Hugging Face</a>
               <a href="https://github.com/technobonal/AgentRootCauseByRAG" target="_blank" rel="noopener">Code</a>
@@ -520,6 +530,15 @@
         previo = scrollY;
       }
     }, { passive: true });
+  </script>
+<script>
+    // Video de LogisCore: el boton lo inicia con sonido y se oculta mientras hay controles
+    (() => {
+      const box = document.querySelector('.shot.video'), v = box.querySelector('video'), b = box.querySelector('.play');
+      v.controls = false; // sin JavaScript quedan los controles normales
+      b.addEventListener('click', () => { v.controls = true; b.hidden = true; v.play(); v.focus(); });
+      v.addEventListener('ended', () => { v.controls = false; b.hidden = false; v.load(); });
+    })();
   </script>
 </body>
 </html>
